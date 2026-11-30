@@ -1,6 +1,6 @@
 # Animated report style
 
-The default look for diagrams in a report: inline SVG that moves a little, with small playful characters, step
+The look for every report page and its diagrams: inline SVG that moves a little, with small playful characters, step
 controls, and hover inspectors. Read this when the report has a mechanism, a timeline, a flow, or a chart to show
 (Step 5 of the core). The report's profile still sets sections, titles, and file name, and the core's hard rules
 still apply. This file only says how the visuals look and move.
@@ -31,9 +31,9 @@ scripts off. Animation adds orientation. It never holds content back, and it nev
   leave gaps as gaps, never smooth, interpolate, or ease a value past what was measured. A count-up ends on the real
   value and the real value is in the markup.
 - **Status is never colour alone.** Every status carries an icon and a text label.
-- **Profile limits win.** If the profile restricts script (the postmortem profile allows only its expand-all toggle and
-  rail highlight), use CSS-only motion there: crawling dashed edges, pulses, hover wiggles. Skip stepper controls,
-  scroll stories, and simulators for that profile, and keep the static diagram complete.
+- **Whole page, every profile.** Motion is not limited to diagrams: the hero scene, every section's entrance, every
+  chart, counter, badge, and completed step animates (see the core's "Page style"). A profile's layout is kept and
+  animated inside; script never writes findings text into the page.
 - **Keep the producer's structure.** Evidence IDs, hypothesis order, and tree nesting stay exactly as given.
 - **Print.** `@media print` shows every step, hides controls, and keeps the dark diagram panels with
   `print-color-adjust: exact`; a flat light fallback is acceptable.

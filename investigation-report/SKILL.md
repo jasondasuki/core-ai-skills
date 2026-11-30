@@ -110,24 +110,43 @@ same.
 
 ## Page style
 
-Use a warm, restrained visual style: warm neutral surface, generous whitespace, a
-serif or humanist heading face with a system sans body, soft rounded cards, and
-one restrained accent colour. Everything is inline: one file, inline CSS, no
-external fonts or scripts unless `{{PAGE_DESIGN_SKILL}}` allows them. Small inline
-JS is fine (for example expand/collapse). The file is a local document and no
-publisher wraps it, so write a complete one (doctype, charset, viewport meta) and
-follow the design skill's theming and layout rules, not its advice to omit the
-document skeleton. Convey every status through an icon and
-a text label as well as colour, so the page reads without colour vision. A profile
-may set its own visual language (the `postmortem` profile does, with a layout
-example); where it does, the profile's palette and layout replace the warm style
-above, and every rule in this file still applies.
+Every page is fun, themed, and animated from top to bottom, not a plain document
+with a few moving diagrams. Pick one playful theme that fits the findings (mission
+control, a quest with levels and trophies, a detective case file, a garden, a
+factory line) and carry it through the whole page:
+
+- **Themed hero scene:** an animated inline-SVG scene at the top that sets the
+  theme, with the title, the one-line answer, and stat tiles that count up.
+- **Motion everywhere:** every section and card enters with a staggered scroll-in
+  reveal; charts and bars draw in; numbers count up; edges crawl; blob characters
+  idle, wiggle on hover, and react to clicks.
+- **More visuals than prose:** turn each list of facts into a diagram, chart,
+  comparison, timeline, or map where the findings support one. Aim for a visual in
+  every section; prose explains the visual, it does not replace it.
+- **Progress and celebration:** badges, a trophy shelf or level bar for things done
+  or ruled out, and a small confetti or pop when a step, hypothesis, or section is
+  completed or ticked (ticks may be remembered in `localStorage`, wrapped in
+  try/catch).
+- **Themed wording, factual content:** headings and labels may use the theme's
+  vocabulary, but every claim, number, and status reads plainly and exactly as the
+  findings say.
+
+Build it with `references/animated-style.md` (tokens, blobs, motion rules,
+gotchas, checks). Everything is inline: one file, inline CSS and script, no
+external fonts or scripts unless `{{PAGE_DESIGN_SKILL}}` allows them. The file is
+a local document and no publisher wraps it, so write a complete one (doctype,
+charset, viewport meta) and follow the design skill's theming and layout rules,
+not its advice to omit the document skeleton. Convey every status through an icon
+and a text label as well as colour, so the page reads without colour vision. A
+profile may set its own palette and layout (the `postmortem` profile does, with a
+layout example); where it does, theme and animate inside that layout, and every
+rule in this file still applies.
 
 ## Animated diagrams
 
-Diagrams are animated and playful by default: inline SVG with small blob
+Diagrams are animated and playful, always: inline SVG with small blob
 characters, travelling packets, step and play controls, hover inspectors, and
-gentle entrances. `references/animated-style.md` holds the tokens, the
+lively entrances. `references/animated-style.md` holds the tokens, the
 anatomy, the motion rules, the layout gotchas, and the checks. The hard rules
 below all still apply, and these three outrank the animation:
 
@@ -136,10 +155,12 @@ below all still apply, and these three outrank the animation:
   and every step, number, and label is visible.
 - **Animation never invents data.** Packets show a mechanism and are captioned as
   illustrative; charts reveal only retrieved points and keep gaps as gaps.
-- **A profile's limits win.** Where a profile restricts script (the postmortem
-  profile does), use CSS-only motion and keep the static diagram complete.
+- **Script never writes findings text.** Motion script adds classes, counts up
+  numbers already in the markup, and draws shapes; it never builds page text
+  from the brief.
 
-Skip the motion, not the diagram, when the findings show nothing that moves.
+When the findings show nothing that moves, still animate the entrance, the
+draw-in, and the characters; never drop the diagram.
 
 ## Hard rules
 
