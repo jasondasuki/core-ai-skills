@@ -67,9 +67,10 @@ banner and leave no sample value behind.
 - **Diagrams are required:** the investigation graph and, with three or more dated
   entries, the swim-lane timeline are always drawn; a postmortem with neither is
   not finished.
-- **Interaction:** native `details`/`summary` for nodes. The only script is the
-  expand-all toggle and the rail highlight; it never writes brief text into the
-  page.
+- **Interaction and motion:** native `details`/`summary` for nodes, the expand-all
+  toggle, and the rail highlight, plus the core's full-page theme and motion
+  (themed hero scene, scroll-in reveals, count-ups, graph and timeline draw-in,
+  blob characters). Script never writes brief text into the page.
 
 ## Sections, in order
 
