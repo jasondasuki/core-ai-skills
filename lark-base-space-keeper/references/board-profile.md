@@ -108,7 +108,8 @@ with different columns. Roles without a column are left out.
 | `read_only_fields` | Never written, such as columns that hold imported data |
 | `key.mode` | `sequential`: the skill writes `<prefix><n>`. `auto`: Lark sets it, through an auto-number field or a formula on one; the skill never writes it |
 | `statuses.done` | Closes a card: dedupe and triage treat every other status as open |
-| `severity.target` | `labels`, `priority`, or `none` |
+| `severity.target` | `labels`, `priority`, `severity`, or `none`. `severity` writes the option from `severity.map` to the select field named in `fields.severity` |
+| `kinds.*.requires` | Optional list of table fields, such as `["Risk Type"]`, that every new card of this kind must fill, besides the roles above |
 | `epics` | Leave the whole key out for a board without Epics |
 | `epics.parent_format` | Only for a text parent field. For a link field, leave it out and send `[{"id": "<record_id>"}]` of the parent |
 | `labels.exactly_one` | Prefixes every created card needs exactly one label from |
@@ -236,6 +237,8 @@ same card:
 | `labels.fingerprint_prefix`, the `rec` prefix | Dropped: the fingerprint is in the description only |
 | `triage` (JQL) | Filter conditions; spell out the statuses behind each `statusCategory` |
 | `manage.transition`; `link`, `sprint` | `manage.status`; dropped, Base has neither |
+| `severity.target: customfield_<n>` | `"severity"`, with `fields.severity` naming the column |
+| A custom field the prose calls required | `kinds.*.requires`, once the table has that column |
 | `fields.components`, `epics.field` | Dropped; `fields.parent` names the column |
 
 Keep `version` counting up from the Jira number. Ask about anything the table

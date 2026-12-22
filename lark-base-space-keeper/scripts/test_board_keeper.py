@@ -133,6 +133,35 @@ class ProfileTest(unittest.TestCase):
         profile["kinds"]["task"]["type"] = "Chore"
         self.assertEqual(self.validate(profile)[0], ["'Chore' is not an option of Type"])
 
+    def severity_field_profile(self, option):
+        profile = copy.deepcopy(PROFILE)
+        profile["fields"]["severity"] = "Severity"
+        profile["severity"] = {"target": "severity", "map": {"high": option}}
+        profile["labels"]["known"] = {"task": "Work"}
+        return profile
+
+    def validate_with_severity_field(self, profile):
+        fields = FIELDS + [{"name": "Severity", "type": "select", "options": [{"name": "High"}]}]
+        return keeper.validate_profile(profile, [INBOX], fields, keeper.option_names(fields, []))
+
+    def test_severity_can_live_in_its_own_field(self):
+        self.assertEqual(self.validate_with_severity_field(self.severity_field_profile("High")), ([], []))
+
+    def test_a_severity_the_field_lacks_is_a_problem(self):
+        problems, _ = self.validate_with_severity_field(self.severity_field_profile("Critical"))
+        self.assertEqual(problems, ["'Critical' is not an option of Severity"])
+
+    def test_a_severity_target_without_its_field_is_a_problem(self):
+        profile = self.severity_field_profile("High")
+        del profile["fields"]["severity"]
+        problems, _ = self.validate_with_severity_field(profile)
+        self.assertEqual(problems, ["severity.target is 'severity' but fields.severity is not set"])
+
+    def test_a_required_field_the_table_lacks_is_a_problem(self):
+        profile = copy.deepcopy(PROFILE)
+        profile["kinds"]["task"]["requires"] = ["Risk Type"]
+        self.assertEqual(self.validate(profile)[0], ["kinds.task.requires: the table has no field 'Risk Type'"])
+
 
 class AddOptionTest(unittest.TestCase):
     FIELD = {

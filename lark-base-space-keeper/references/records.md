@@ -19,6 +19,8 @@ records:
     stable_id: INV-2026-10-06-03   # optional: the caller's own ID for this exact finding
     resource: checkout-api     # optional: the affected service, host, queue, account...
     severity: high             # optional: a value from the profile's severity scale
+    fields:                    # optional: values for the fields the kind requires, by column name
+      Risk Type: External
     what:                      # facts only, one per item
       - "..."
     evidence:                  # links and short facts, each one checkable
