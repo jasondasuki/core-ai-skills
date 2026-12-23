@@ -32,6 +32,7 @@ import unicodedata
 PROFILE_FORMAT = "lark-base/1"
 PROFILE_LABEL = "space-keeper-profile"
 REQUIRED_ROLES = ["key", "summary", "type", "status", "description", "labels"]
+SEVERITY_FIELD_ROLES = ("priority", "severity")
 
 FINGERPRINT_VERSION = "v1"
 FINGERPRINT_PREFIX = "rec-"
@@ -184,6 +185,14 @@ def check_roles(profile, fields):
     for name in profile.get("defaults", {}):
         if name not in real:
             problems.append(f"defaults: the table has no field '{name}'")
+    for kind, definition in profile.get("kinds", {}).items():
+        for name in definition.get("requires", []):
+            if name not in real:
+                problems.append(f"kinds.{kind}.requires: the table has no field '{name}'")
+
+    target = profile.get("severity", {}).get("target")
+    if target in SEVERITY_FIELD_ROLES and not roles.get(target):
+        problems.append(f"severity.target is '{target}' but fields.{target} is not set")
     return problems
 
 
@@ -195,8 +204,8 @@ def check_options(profile, names):
     wanted = [("type", kind["type"]) for kind in profile.get("kinds", {}).values()]
     wanted += [("status", statuses[name]) for name in ("initial", "complete_as") if statuses.get(name)]
     wanted += [("status", name) for name in statuses.get("done", [])]
-    if severity.get("target") == "priority":
-        wanted += [("priority", value) for value in severity.get("map", {}).values()]
+    if severity.get("target") in SEVERITY_FIELD_ROLES:
+        wanted += [(severity["target"], value) for value in severity.get("map", {}).values()]
 
     problems = []
     for role, value in wanted:

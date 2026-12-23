@@ -152,7 +152,9 @@ Quick when the board is already known, a full walkthrough on first contact.
    inferred. Mark every field you inferred. Flag a task whose `done_when` cannot
    be checked ("improve monitoring") and suggest a checkable one.
 2. Build each card from the profile: type, summary format, labels, description
-   template, severity mapping, defaults, and initial status.
+   template, severity mapping, defaults, and initial status. Fill every field in
+   the kind's `requires` from the record's `fields` or from its facts, using only
+   an option the field has. When the facts do not settle it, ask; never guess.
 3. Pick labels by the meanings in `labels.known`, following "Labels" in
    `references/board-profile.md`.
 4. Reporter is the person asking, as an `open_id` from
